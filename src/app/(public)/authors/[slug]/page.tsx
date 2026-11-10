@@ -19,9 +19,60 @@ export async function generateMetadata({
   const { slug } = await params;
   const author = await getAuthorBySlug(slug);
 
+  if (!author) {
+    return {
+      title: "نویسنده پیدا نشد",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const title = `زندگی‌نامه و کتاب‌های ${author.name}`;
+
+  const cleanBio = author.bio?.replace(/\s+/g, " ").trim();
+
+  const description = cleanBio
+    ? cleanBio.length > 160
+      ? `${cleanBio.slice(0, 157).trim()}...`
+      : cleanBio
+    : `زندگی‌نامه ${author.name} و فهرست کتاب‌های او را در پی‌رنگ ببینید.`;
+
+  const canonical = `/authors/${author.slug}`;
+  const image = author.featuredImage ?? author.avatarUrl;
+
   return {
-    title: author?.name ?? "نویسنده پیدا نشد",
-    description: author?.bio ?? "کتاب‌های این نویسنده را در پی‌رنگ ببین.",
+    title,
+    description,
+
+    alternates: {
+      canonical,
+    },
+
+    openGraph: {
+      type: "website",
+      locale: "fa_IR",
+      title,
+      description,
+      url: canonical,
+      siteName: "پی‌رنگ",
+      images: image
+        ? [
+            {
+              url: image,
+              alt: `تصویر ${author.name}`,
+            },
+          ]
+        : undefined,
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: image ? [image] : undefined,
+    },
   };
 }
 
@@ -41,7 +92,10 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
   return (
     <main className="mx-auto min-h-screen w-[95%] max-w-7xl px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-12">
       <PageBreadcrumb
-        items={[{ label: "نویسندگان", href: "/authors" }, { label: author.name }]}
+        items={[
+          { label: "نویسندگان", href: "/authors" },
+          { label: author.name },
+        ]}
       />
 
       <header className="mt-6 flex flex-col gap-5 rounded-2xl border border-border/60 bg-card/50 p-5 sm:flex-row sm:items-center sm:p-7">
