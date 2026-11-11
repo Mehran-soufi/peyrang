@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Clapperboard, UserRound } from "lucide-react";
 
 import type { BookDetail as BookDetailData } from "@/lib/supabase/queries/books";

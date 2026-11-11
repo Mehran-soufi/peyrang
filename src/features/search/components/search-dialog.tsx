@@ -75,13 +75,26 @@ export function SearchDialog({ trigger }: SearchDialogProps) {
 
   const trimmedQuery = query.trim();
 
-  React.useEffect(() => {
-    if (!open || !trimmedQuery) {
+  function handleOpenChange(nextOpen: boolean) {
+    setOpen(nextOpen);
+
+    if (!nextOpen) {
+      setQuery("");
       setResults([]);
       setLoading(false);
       setSearchError(false);
-      return;
     }
+  }
+
+  function handleQueryChange(value: string) {
+    setQuery(value);
+    setResults([]);
+    setLoading(false);
+    setSearchError(false);
+  }
+
+  React.useEffect(() => {
+    if (!open || !trimmedQuery) return;
 
     let cancelled = false;
 
@@ -133,32 +146,27 @@ export function SearchDialog({ trigger }: SearchDialogProps) {
       return;
     }
 
-    setOpen(false);
+   handleOpenChange(false)
     router.push(`/search?q=${encodeURIComponent(trimmedQuery)}`);
   }, [router, trimmedQuery]);
 
   const handleQuickSearch = (value: string) => {
-    setQuery(value);
+    handleQueryChange(value)
     requestAnimationFrame(() => {
       inputRef.current?.focus();
     });
   };
 
   React.useEffect(() => {
-    if (!open) {
-      setQuery("");
-      return;
-    }
+    if (!open) return;
 
-    const timeout = window.setTimeout(() => {
-      inputRef.current?.focus();
-    }, 80);
+    const timeout = window.setTimeout(() => inputRef.current?.focus(), 80);
 
     return () => window.clearTimeout(timeout);
   }, [open]);
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger render={trigger} />
 
       <DialogContent
@@ -221,7 +229,7 @@ export function SearchDialog({ trigger }: SearchDialogProps) {
               ref={inputRef}
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => handleQueryChange(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "Enter") {
                   event.preventDefault();
@@ -238,7 +246,7 @@ export function SearchDialog({ trigger }: SearchDialogProps) {
               <button
                 type="button"
                 onClick={() => {
-                  setQuery("");
+                  handleQueryChange("")
                   inputRef.current?.focus();
                 }}
                 aria-label="پاک کردن جستجو"

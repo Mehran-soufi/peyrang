@@ -58,27 +58,12 @@ export type BookDetail = {
 
 export type SimilarBook = BookListItem;
 
-type NestedEntity = {
-  id: string;
-  name: string;
-  slug: string;
-};
-
-type AuthorEntity = NestedEntity & {
-  bio: string | null;
-  avatar_url: string | null;
-  nationality: string | null;
-  birth_year: number | null;
-  death_year: number | null;
-  homepage_image: string | null;
-};
 
 function getFirstEntity<T>(
   value: T | T[] | null | undefined,
 ): T | undefined {
   return Array.isArray(value) ? value[0] : value ?? undefined;
 }
-
 
 async function fetchBooks(): Promise<BookListItem[]> {
   const supabase = createPublicClient();

@@ -6,7 +6,10 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { updateProfile } from "@/features/profile/actions/update-profile";
-import { initialUpdateProfileState } from "@/features/profile/state";
+import {
+  initialUpdateProfileState,
+  type UpdateProfileState,
+} from "@/features/profile/state";
 
 type ProfileEditorProps = {
   username: string;
@@ -33,27 +36,33 @@ export function ProfileEditor({
 }: ProfileEditorProps) {
   const router = useRouter();
 
-  const [state, formAction, pending] = useActionState(
-    updateProfile,
-    initialUpdateProfileState,
-  );
-
   const [isEditing, setIsEditing] = useState(false);
   const [preview, setPreview] = useState<string | null>(avatarUrl);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
-  useEffect(() => {
-    if (!state.message) return;
+  const [state, formAction, pending] = useActionState(
+    async (
+      previousState: UpdateProfileState,
+      formData: FormData,
+    ): Promise<UpdateProfileState> => {
+      const result = await updateProfile(previousState, formData);
 
-    if (state.success) {
-      toast.success(state.message);
-      setIsEditing(false);
-      setSelectedFile(null);
-      router.refresh();
-    } else {
-      toast.error(state.message);
-    }
-  }, [state, router]);
+      if (result.message) {
+        if (result.success) {
+          toast.success(result.message);
+          setIsEditing(false);
+          setSelectedFile(null);
+          setPreview(null);
+          router.refresh();
+        } else {
+          toast.error(result.message);
+        }
+      }
+
+      return result;
+    },
+    initialUpdateProfileState,
+  );
 
   useEffect(() => {
     return () => {
@@ -99,7 +108,10 @@ export function ProfileEditor({
         {!isEditing && (
           <button
             type="button"
-            onClick={() => setIsEditing(true)}
+            onClick={() => {
+              setPreview(avatarUrl);
+              setIsEditing(true);
+            }}
             className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-3 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
           >
             <Pencil className="size-4" />

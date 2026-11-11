@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 
 import { BookCard } from "@/components/home/book-card";
 import { getAuthorBySlug } from "@/lib/supabase/queries/catalog";

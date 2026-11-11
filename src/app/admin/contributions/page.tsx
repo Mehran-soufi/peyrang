@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import { requireAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -111,9 +112,11 @@ export default async function AdminContributionsPage() {
 
                       <div className="flex items-center gap-3">
                         {profile?.avatar_url ? (
-                          <img
+                          <Image
                             src={profile.avatar_url}
                             alt=""
+                            width={36}
+                            height={36}
                             className="size-9 shrink-0 rounded-full object-cover"
                           />
                         ) : (

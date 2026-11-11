@@ -33,13 +33,11 @@ const navigationItems = [
 ];
 
 type SiteNavigationProps = {
-  isHome: boolean;
   isScrolled: boolean;
   isVisible: boolean;
 };
 
 export function SiteNavigation({
-  isHome,
   isScrolled,
   isVisible,
 }: SiteNavigationProps) {

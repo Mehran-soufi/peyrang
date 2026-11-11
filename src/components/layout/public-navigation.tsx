@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Suspense } from "react";
@@ -46,11 +45,7 @@ export function PublicNavigation({
         isScrolled={isScrolled}
       />
 
-      <SiteNavigation
-        isHome={isHome}
-        isScrolled={isScrolled}
-        isVisible={isNavVisible}
-      />
+      <SiteNavigation isScrolled={isScrolled} isVisible={isNavVisible} />
       <MobileBottomNav
         isAuthenticated={isAuthenticated}
         accountPending={accountPending}
