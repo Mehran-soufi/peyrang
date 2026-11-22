@@ -48,10 +48,42 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl.origin}/#organization`,
+      name: "پی‌رنگ",
+      alternateName: "Peyrang",
+      url: siteUrl.origin,
+      description:
+        "پی‌رنگ؛ پلتفرمی برای کشف، معرفی و دنبال کردن کتاب‌ها و اقتباس‌های سینمایی و تلویزیونی.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl.origin}/#website`,
+      name: "پی‌رنگ",
+      alternateName: "Peyrang",
+      url: siteUrl.origin,
+      inLanguage: "fa-IR",
+      publisher: {
+        "@id": `${siteUrl.origin}/#organization`,
+      },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body className="min-h-full flex flex-col transition-colors duration-300">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Toaster />
           {children}
