@@ -25,9 +25,33 @@ const languageLabels: Record<string, string> = {
 };
 
 export function BookHero({ book }: BookHeroProps) {
+  const metadataItems = [
+    book.publicationYear
+      ? {
+          label: "سال انتشار",
+          value: book.publicationYear.toLocaleString("fa-IR"),
+          icon: CalendarDays,
+        }
+      : null,
+    book.pageCount
+      ? {
+          label: "تعداد صفحات",
+          value: `${book.pageCount.toLocaleString("fa-IR")} صفحه`,
+          icon: FileText,
+        }
+      : null,
+    book.language
+      ? {
+          label: "زبان",
+          value: languageLabels[book.language] ?? book.language,
+          icon: Globe2,
+        }
+      : null,
+  ].filter((item) => item !== null);
+
   return (
-    <section className="relative w-full overflow-hidden">
-      {book.cover && (
+    <section className="relative isolate w-full overflow-hidden border-y border-border/50">
+      {book.cover ? (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
@@ -39,191 +63,122 @@ export function BookHero({ book }: BookHeroProps) {
             sizes="100vw"
             className="scale-110 object-cover opacity-15 blur-3xl"
           />
-
           <div className="absolute inset-0 bg-background/80 backdrop-blur-2xl" />
-
           <div className="absolute inset-0 bg-linear-to-b from-background/30 via-background/80 to-background" />
         </div>
-      )}
+      ) : null}
 
-      <div className="mx-auto w-full px-4 py-8 sm:px-6 sm:py-10">
-        <div className="grid gap-6 lg:grid-cols-4 lg:items-start">
-          {/* Cover + Main Info */}
-          <div className="flex flex-col gap-6 sm:flex-row lg:col-span-3">
-            {/* Cover */}
-            <div
-              className="
-  relative mx-auto
-  aspect-3/4
-  w-full max-w-55
-  shrink-0 overflow-hidden
-  rounded-xl border border-border/60
-  bg-muted shadow-2xl shadow-black/25
-  sm:mx-0 sm:aspect-4/5 sm:w-[38%] sm:max-w-none
-  md:aspect-5/6 md:w-[40%]
-  lg:aspect-3/4 lg:w-[32%]
-  xl:w-[35%]
-"
-            >
+      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:py-14">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(250px,0.8fr)] lg:items-center lg:gap-10">
+          <div className="flex flex-col items-center gap-7 sm:flex-row sm:items-start sm:gap-8">
+            <div className="relative aspect-[2/3] w-48 shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-2xl shadow-black/30 sm:w-52 md:w-60">
               {book.cover ? (
                 <Image
                   src={book.cover}
                   alt={`جلد کتاب ${book.title}`}
                   fill
-                  sizes="(max-width: 640px) 220px, (max-width: 1024px) 30vw, 25vw"
+                  sizes="(max-width: 640px) 192px, (max-width: 768px) 208px, 240px"
                   priority
                   className="object-cover"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center">
-                  <BookOpen className="size-12 text-muted-foreground" />
+                  <BookOpen className="size-12 text-muted-foreground" aria-hidden="true" />
                 </div>
               )}
             </div>
 
-            {/* Main Info */}
-            <div className="min-w-0 flex-1 py-2 sm:py-4 lg:py-8 xl:py-10">
-              <div className="flex items-center gap-2 mb-4">
+            <div className="min-w-0 flex-1 self-stretch py-1 text-center sm:py-2 sm:text-right">
+              <div className="flex items-center justify-center gap-2 sm:justify-start">
                 <FavoriteButton bookId={book.id} />
-
                 <ShareBookButton title={book.title} />
               </div>
-              <div className="flex flex-wrap gap-2">
-                {book.genres.map((genre) => (
-                  <span
-                    key={genre.id}
-                    className="
-                      rounded-full
-                      border border-orange-500/20
-                      bg-orange-500/10
-                      px-2.5 py-1
-                      text-[11px] font-medium
-                      text-orange-500
-                    "
-                  >
-                    {genre.name}
-                  </span>
-                ))}
-              </div>
 
-              <h1 className="mt-4 font-black tracking-tight text-3xl md:text-4xl lg:text-5xl xl:text-6xl">
+              <p className="mt-6 text-xs font-bold tracking-wide text-orange-500 sm:mt-8">
+                معرفی کتاب
+              </p>
+              <h1 className="mt-2 text-3xl leading-tight font-black tracking-tight sm:text-4xl md:text-5xl">
                 {book.title}
               </h1>
 
-              {book.originalTitle && (
-                <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
+              {book.originalTitle ? (
+                <p dir="auto" className="mt-2 text-sm text-muted-foreground sm:text-base">
                   {book.originalTitle}
                 </p>
-              )}
+              ) : null}
 
-              {book.author && (
+              {book.author ? (
                 <Link
                   href={`/authors/${book.author.slug}`}
-                  className="
-                    mt-3 inline-flex
-                    text-sm font-bold
-                    text-orange-500
-                    transition-colors
-                    hover:text-orange-400
-                  "
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/10 px-3.5 py-2 text-sm font-bold text-orange-500 transition-colors hover:border-orange-500/40 hover:bg-orange-500/15"
                 >
+                  <span className="text-muted-foreground">نوشتهٔ</span>
                   {book.author.name}
                 </Link>
-              )}
+              ) : null}
 
-              {/* Rating */}
-              <div className="mt-5 flex items-center gap-2">
-                <div className="flex items-center gap-1">
-                  <Star className="size-4 fill-orange-500 text-orange-500" />
-
-                  <span className="text-sm font-bold">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:justify-start">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/50 px-3 py-1.5">
+                  <Star className="size-4 fill-orange-500 text-orange-500" aria-hidden="true" />
+                  <span className="text-sm font-extrabold tabular-nums">
                     {book.ratingAverage !== null
-                      ? book.ratingAverage.toFixed(1)
-                      : "—"}
+                      ? book.ratingAverage.toLocaleString("fa-IR", {
+                          minimumFractionDigits: 1,
+                          maximumFractionDigits: 1,
+                        })
+                      : "امتیاز ثبت نشده"}
                   </span>
                 </div>
-
-                <span className="text-xs text-muted-foreground">
-                  {book.ratingCount > 0
-                    ? `${book.ratingCount.toLocaleString("fa-IR")} امتیاز`
-                    : "بدون امتیاز"}
-                </span>
+                {book.ratingCount > 0 ? (
+                  <span className="text-xs text-muted-foreground">
+                    {book.ratingCount.toLocaleString("fa-IR")} رأی ثبت‌شده
+                  </span>
+                ) : null}
               </div>
 
-              {/* Actions */}
-              <div className="mt-5">
+              {book.genres.length > 0 ? (
+                <div className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
+                  {book.genres.map((genre) => (
+                    <span
+                      key={genre.id}
+                      className="rounded-full border border-border/70 bg-background/45 px-3 py-1.5 text-xs font-medium text-muted-foreground"
+                    >
+                      {genre.name}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+
+              <div className="mt-6 flex justify-center sm:justify-start">
                 <BookActions />
               </div>
             </div>
           </div>
 
-          {/* Book Info */}
-          <aside className="my-0 lg:my-4 xl:my-10 min-w-0 rounded-2xl border border-border/60 bg-background/40 p-3 sm:p-4 backdrop-blur-md">
-            <h2 className="text-sm font-bold">اطلاعات کتاب</h2>
-
-            <div className="mt-4 divide-y divide-border/40">
-              <div className="flex items-center gap-3 py-3 first:pt-0">
-                <CalendarDays className="size-4 shrink-0 text-orange-500" />
-
-                <div>
-                  <p className="text-[11px] text-muted-foreground">
-                    سال انتشار
-                  </p>
-
-                  <p className="mt-0.5 text-xs font-semibold">
-                    {book.publicationYear ?? "—"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 py-3">
-                <FileText className="size-4 shrink-0 text-orange-500" />
-
-                <div>
-                  <p className="text-[11px] text-muted-foreground">
-                    تعداد صفحات
-                  </p>
-
-                  <p className="mt-0.5 text-xs font-semibold">
-                    {book.pageCount ? `${book.pageCount} صفحه` : "—"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 py-3">
-                <Globe2 className="size-4 shrink-0 text-orange-500" />
-
-                <div>
-                  <p className="text-[11px] text-muted-foreground">زبان</p>
-
-                  <p className="mt-0.5 text-xs font-semibold">
-                    {languageLabels[book.language ?? ""] ??
-                      book.language ??
-                      "—"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 py-3">
-                <BookOpen className="size-4 shrink-0 text-orange-500" />
-
-                <div>
-                  <p className="text-[11px] text-muted-foreground">ناشر</p>
-
-                  <p className="mt-0.5 text-xs font-semibold">—</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 py-3 last:pb-0">
-                <BookOpen className="size-4 shrink-0 text-orange-500" />
-
-                <div>
-                  <p className="text-[11px] text-muted-foreground">شابک</p>
-
-                  <p className="mt-0.5 text-xs font-semibold">—</p>
-                </div>
-              </div>
+          <aside className="min-w-0 rounded-2xl border border-border/60 bg-background/55 p-4 shadow-lg shadow-black/5 backdrop-blur-md sm:p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-sm font-extrabold">مشخصات کتاب</h2>
+              <BookOpen className="size-5 text-orange-500" aria-hidden="true" />
             </div>
+
+            {metadataItems.length > 0 ? (
+              <dl className="mt-4 grid grid-cols-2 gap-3">
+                {metadataItems.map(({ label, value, icon: Icon }) => (
+                  <div
+                    key={label}
+                    className="rounded-xl border border-border/50 bg-background/55 p-3"
+                  >
+                    <Icon className="size-4 text-orange-500" aria-hidden="true" />
+                    <dt className="mt-3 text-[11px] text-muted-foreground">{label}</dt>
+                    <dd className="mt-1 text-sm font-bold">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="mt-4 rounded-xl bg-muted/50 p-3 text-xs leading-6 text-muted-foreground">
+                اطلاعات تکمیلی این کتاب هنوز ثبت نشده است.
+              </p>
+            )}
           </aside>
         </div>
       </div>
