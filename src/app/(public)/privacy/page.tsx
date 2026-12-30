@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "سیاست حفظ حریم خصوصی",
   description:
     "اطلاع از نحوه دریافت، استفاده و نمایش اطلاعات کاربران در پی‌رنگ.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 const sections = [

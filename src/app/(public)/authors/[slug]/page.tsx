@@ -39,6 +39,7 @@ export async function generateMetadata({
     : `زندگی‌نامه ${author.name} و فهرست کتاب‌های او را در پی‌رنگ ببینید.`;
 
   const canonical = `/authors/${author.slug}`;
+  const canonicalUrl = `https://peyrangbook.ir${canonical}`;
   const image = author.featuredImage ?? author.avatarUrl;
 
   return {
@@ -54,7 +55,7 @@ export async function generateMetadata({
       locale: "fa_IR",
       title,
       description,
-      url: canonical,
+      url: canonicalUrl,
       siteName: "پی‌رنگ",
       images: image
         ? [
@@ -87,9 +88,35 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
     pageSize: 48,
     sortBy: "newest",
   });
+  const authorJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `https://peyrangbook.ir/authors/${author.slug}#person`,
+    url: `https://peyrangbook.ir/authors/${author.slug}`,
+    name: author.name,
+    ...(author.bio ? { description: author.bio } : {}),
+    ...((author.featuredImage ?? author.avatarUrl)
+      ? { image: author.featuredImage ?? author.avatarUrl }
+      : {}),
+    ...(books.length
+      ? {
+          subjectOf: books.map((book) => ({
+            "@type": "Book",
+            name: book.title,
+            url: `https://peyrangbook.ir/books/${book.slug}`,
+          })),
+        }
+      : {}),
+  };
 
   return (
     <main className="mx-auto min-h-screen w-[95%] max-w-7xl px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(authorJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageBreadcrumb
         items={[
           { label: "نویسندگان", href: "/authors" },

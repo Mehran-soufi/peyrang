@@ -12,6 +12,9 @@ import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 export const metadata: Metadata = {
   title: "کتاب‌ها",
   description: "فهرست کتاب‌ها در پی‌رنگ؛ دنیای کتاب و اقتباس",
+  alternates: {
+    canonical: "/books",
+  },
 };
 
 type BooksPageProps = {

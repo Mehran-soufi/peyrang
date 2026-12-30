@@ -9,6 +9,9 @@ import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 export const metadata: Metadata = {
   title: "اقتباس‌ها",
   description: "فیلم‌ها و سریال‌های اقتباس‌شده از کتاب‌ها را در پی‌رنگ ببین.",
+  alternates: {
+    canonical: "/adaptations",
+  },
 };
 
 const adaptationTypeLabels: Record<string, string> = {

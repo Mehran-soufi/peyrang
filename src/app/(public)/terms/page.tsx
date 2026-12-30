@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "قوانین و مقررات",
   description:
     "شرایط استفاده از پی‌رنگ، مسئولیت کاربران و ضوابط انتشار محتوا در سایت.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 const sections = [

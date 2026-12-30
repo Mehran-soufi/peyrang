@@ -38,6 +38,12 @@ export const metadata: Metadata = {
     title: "پی‌رنگ | دنیای کتاب و اقتباس",
     description:
       "پی‌رنگ؛ پلتفرمی برای کشف، معرفی و دنبال کردن کتاب‌ها و اقتباس‌های سینمایی و تلویزیونی.",
+    images: [
+      {
+        url: "/assets/images/hero/peyrang-hero.jpg",
+        alt: "پی‌رنگ؛ دنیای کتاب و اقتباس",
+      },
+    ],
   },
 
   twitter: {
@@ -45,6 +51,7 @@ export const metadata: Metadata = {
     title: "پی‌رنگ | دنیای کتاب و اقتباس",
     description:
       "پی‌رنگ؛ پلتفرمی برای کشف، معرفی و دنبال کردن کتاب‌ها و اقتباس‌های سینمایی و تلویزیونی.",
+    images: ["/assets/images/hero/peyrang-hero.jpg"],
   },
 };
 

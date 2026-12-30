@@ -10,6 +10,9 @@ const AUTHORS_PER_PAGE = 12;
 export const metadata: Metadata = {
   title: "نویسندگان",
   description: "نویسندگان کتاب‌های پی‌رنگ را پیدا کن و با آثارشان آشنا شو.",
+  alternates: {
+    canonical: "/authors",
+  },
 };
 
 type AuthorsPageProps = {
