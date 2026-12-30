@@ -224,7 +224,7 @@ export function BookRating({ bookId, mode }: BookRatingProps) {
     const content = reviewContent.trim();
 
     if (selectedRating < 1 || selectedRating > 5) {
-      setErrorMessage("برای ثبت نقد، ابتدا امتیاز کتاب را انتخاب کنید.");
+      setErrorMessage("برای ثبت نظر، ابتدا امتیاز کتاب را انتخاب کنید.");
       return;
     }
 
@@ -287,7 +287,7 @@ export function BookRating({ bookId, mode }: BookRatingProps) {
     if (reviewError) {
       console.error("Save review error:", reviewError);
       setErrorMessage(
-        "امتیاز شما ذخیره شد، اما ثبت نقد انجام نشد. لطفاً دوباره تلاش کنید.",
+        "امتیاز شما ذخیره شد، اما ثبت نظر انجام نشد. لطفاً دوباره تلاش کنید.",
       );
       setRefreshKey((current) => current + 1);
       return;
@@ -444,7 +444,7 @@ export function BookRating({ bookId, mode }: BookRatingProps) {
             </div>
 
             <div className="mt-8">
-              <h3 className="text-lg font-bold">نقد و بررسی شما</h3>
+              <h3 className="text-lg font-bold">نظر شما</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 تجربه و دیدگاه خود را درباره این کتاب با دیگران به اشتراک
                 بگذارید. نقد شما قبل از انتشار بررسی می‌شود.
@@ -462,7 +462,7 @@ export function BookRating({ bookId, mode }: BookRatingProps) {
                 }}
                 maxLength={3000}
                 rows={6}
-                placeholder="نقد خود را اینجا بنویسید..."
+                placeholder="نظر خود را اینجا بنویسید..."
                 disabled={isSavingReview}
                 className="mt-4 w-full resize-y rounded-xl border border-border/70 bg-background/60 p-4 text-sm leading-7 outline-none transition placeholder:text-muted-foreground/70 focus-visible:border-orange-500 focus-visible:ring-2 focus-visible:ring-orange-500/20 disabled:opacity-60"
               />
@@ -498,13 +498,13 @@ export function BookRating({ bookId, mode }: BookRatingProps) {
                 {isSavingReview
                   ? "در حال ارسال..."
                   : !userId
-                    ? "ورود برای ثبت نقد"
-                    : "ارسال نقد برای بررسی"}
+                    ? "ورود برای ثبت نظر"
+                    : "ارسال نظر برای بررسی"}
               </button>
             </div>
 
             <div className="mt-8">
-              <h3 className="text-lg font-bold">نقدهای کاربران</h3>
+              <h3 className="text-lg font-bold">نظرات کاربران</h3>
 
               {isLoading ? (
                 <p className="mt-4 text-sm text-muted-foreground">
@@ -512,7 +512,7 @@ export function BookRating({ bookId, mode }: BookRatingProps) {
                 </p>
               ) : reviews.length === 0 ? (
                 <p className="mt-4 rounded-xl border border-dashed border-border/70 p-6 text-center text-sm text-muted-foreground">
-                  هنوز نقدی برای این کتاب ثبت نشده است.
+                  هنوز نظری برای این کتاب ثبت نشده است.
                 </p>
               ) : (
                 <div className="mt-4 space-y-4">
