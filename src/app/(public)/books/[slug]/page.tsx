@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BookDetail } from "@/components/books/book-detail";
-import { getBookBySlug } from "@/lib/supabase/queries/books";
+import { getBookBySlug, getPublishedEditorialArticles } from "@/lib/supabase/queries/books";
 
 type BookPageProps = {
   params: Promise<{
@@ -89,6 +89,7 @@ export default async function BookPage({ params }: BookPageProps) {
   if (!book) {
     notFound();
   }
+  const articles = await getPublishedEditorialArticles(book.id);
 
   const bookJsonLd = {
     "@context": "https://schema.org",
@@ -125,7 +126,7 @@ export default async function BookPage({ params }: BookPageProps) {
           __html: JSON.stringify(bookJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <BookDetail book={book} />
+      <BookDetail book={book} articles={articles} />
     </main>
   );
 }

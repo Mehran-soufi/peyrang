@@ -42,6 +42,7 @@ export default async function AdminDashboardPage() {
               مدیریت عنوان‌های جایگزین برای جست‌وجوی بهتر
             </p>
           </div>
+          <Link href="/admin/editorial" className="rounded-2xl border bg-card p-5 transition-colors hover:border-orange-500/50"><h2 className="font-bold">نقدهای تحریریه</h2><p className="mt-2 text-sm text-muted-foreground">نوشتن، ویرایش و انتشار مقاله‌های اختصاصی برای کتاب‌ها</p></Link>
           <Link
             href="/admin/reviews"
             className="rounded-2xl border bg-card p-5 transition-colors hover:border-orange-500/50"

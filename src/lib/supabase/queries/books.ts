@@ -635,3 +635,28 @@ export const getBookFilterOptions = unstable_cache(
   ["public-book-filter-options"],
   { revalidate: 60 },
 );
+
+
+export type EditorialArticle = {
+  id: string;
+  book_id: string;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  cover_image: string | null;
+  content_markdown: string;
+  reading_time_minutes: number;
+  published_at: string | null;
+};
+
+export async function getPublishedEditorialArticles(bookId: string): Promise<EditorialArticle[]> {
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("editorial_articles")
+    .select("id,book_id,slug,title,excerpt,cover_image,content_markdown,reading_time_minutes,published_at")
+    .eq("book_id", bookId)
+    .eq("status", "published")
+    .order("published_at", { ascending: false });
+  if (error) throw new Error(`Failed to fetch editorial articles: ${error.message}`);
+  return (data ?? []) as EditorialArticle[];
+}
